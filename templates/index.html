@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Вітаємо у Flask!</h1>
+<ul>
+  <li><a href="{{ url_for('info') }}">/info</a> — текстова відповідь-кортеж</li>
+  <li><a href="{{ url_for('hello', name='Марія') }}">/hello/Марія</a> — шаблон Jinja2</li>
+  <li><a href="{{ url_for('form') }}">/form</a> — реєстрація на захід (ЛР5)</li>
+  <li><a href="{{ url_for('grades_list') }}">/grades</a> — оцінки студентів із SQLite (ЛР6)</li>
+  <li><a href="{{ url_for('hello2', name='Марія') }}">/hello2?name=…</a>, <a href="{{ url_for('dom_check') }}">/dom-check</a> — досліди XSS (ЛР7)</li>
+</ul>
+{% endblock %}

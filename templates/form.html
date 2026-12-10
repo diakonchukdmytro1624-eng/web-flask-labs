@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Реєстрація на захід{% endblock %}
+{% block content %}
+<h1>Реєстрація на захід</h1>
+{% if errors %}
+<ul role="alert" class="errors">
+  {% for field, message in errors.items() %}
+  <li>{{ labels.get(field, 'Обробка даних') }}: {{ message }}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+<form class="card" method="post" action="{{ url_for('form') }}">
+  <label for="name">Ім’я
+    <input id="name" name="name" type="text" required maxlength="80" value="{{ values.get('name', '') }}">
+    {% if errors.name %}<span class="error">{{ errors.name }}</span>{% endif %}
+  </label>
+  <label for="email">Електронна адреса
+    <input id="email" name="email" type="email" required maxlength="254" value="{{ values.get('email', '') }}">
+    {% if errors.email %}<span class="error">{{ errors.email }}</span>{% endif %}
+  </label>
+  <label for="quantity">Кількість учасників
+    <input id="quantity" name="quantity" type="number" required min="1" max="100" step="1" value="{{ values.get('quantity', '') }}">
+    {% if errors.quantity %}<span class="error">{{ errors.quantity }}</span>{% endif %}
+  </label>
+  <label for="topic">Тема участі
+    <textarea id="topic" name="topic" required maxlength="200" rows="3">{{ values.get('topic', '') }}</textarea>
+    {% if errors.topic %}<span class="error">{{ errors.topic }}</span>{% endif %}
+  </label>
+  <button type="submit">Надіслати</button>
+</form>
+{% endblock %}

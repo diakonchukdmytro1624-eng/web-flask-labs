@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Результат обробки{% endblock %}
+{% block content %}
+<h1>Результат обробки форми</h1>
+<p class="flash">Після успішного надсилання дані записано у файл: <strong>{{ filename }}</strong>.</p>
+<table>
+  <thead><tr><th>Поле</th><th>Значення</th></tr></thead>
+  <tbody>
+    {% for field, label in labels.items() %}
+    <tr><th scope="row">{{ label }}</th><td>{{ values[field] }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p>Значення цієї сторінки передано в URL; їх можна змінити вручну.</p>
+<a href="{{ url_for('form') }}">Заповнити нову форму</a>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% autoescape true %}
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Привітання</title>
+  <style>
+    body { font-family: system-ui, "Segoe UI", Arial, sans-serif; max-width: 720px; margin: 40px auto; padding: 0 16px; color: #1d2430; }
+    .card { border: 1px solid #c8d1dc; border-left: 6px solid #10375c; border-radius: 8px; padding: 16px 20px; background: #f5f8fb; }
+    h1 { color: #10375c; margin-top: 0; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Вітаємо, {{ name }}!</h1>
+    <p>Цю сторінку сформовано на сервері з шаблону Jinja2.</p>
+    <p>Довжина імені: {{ name|length }} символів.</p>
+  </div>
+  <p><a href="{{ url_for('index') }}">На головну</a></p>
+</body>
+</html>
+{% endautoescape %}

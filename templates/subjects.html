@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Дисципліни{% endblock %}
+{% block content %}
+<h1>Дисципліни</h1>
+<table>
+  <thead><tr><th>Семестр</th><th>Дисципліна</th><th>Рейтинг</th></tr></thead>
+  <tbody>
+  {% for subject in subjects %}
+    <tr><td>{{ subject['semester'] }}</td><td>{{ subject['title'] }}</td>
+        <td><a href="{{ url_for('subject_rating', subject_id=subject['id']) }}">рейтинг студентів</a></td></tr>
+  {% else %}
+    <tr><td colspan="3">Дисциплін не знайдено.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

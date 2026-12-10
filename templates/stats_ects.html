@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}ECTS{% endblock %}
+{% block content %}
+{% if mode == 'subjects' %}
+<h1>Кількість оцінок ECTS за дисциплінами</h1>
+{% else %}
+<h1>Кількість оцінок ECTS за студентами та семестрами</h1>
+{% endif %}
+<p>Шкала: A 90–100, B 82–89, C 75–81, D 64–74, E 60–63, FX 35–59, F 0–34; INVALID — відсутній або позадіапазонний бал.</p>
+{% if table %}
+<table>
+  <thead><tr>
+    {% if mode == 'subjects' %}<th>Семестр</th><th>Дисципліна</th>{% else %}<th>Студент</th><th>Семестр</th>{% endif %}
+    {% for cat in categories %}<th>{{ cat }}</th>{% endfor %}<th>Разом</th>
+  </tr></thead>
+  <tbody>
+  {% for entry in table %}
+    <tr>
+      {% if mode == 'subjects' %}
+        <td>{{ entry.key.semester }}</td><td>{{ entry.key.title }}</td>
+      {% else %}
+        <td>{{ entry.key.name }}</td><td>{{ entry.key.semester }}</td>
+      {% endif %}
+      {% for cat in categories %}<td>{{ entry.counts[cat] }}</td>{% endfor %}
+      <td><strong>{{ entry.total }}</strong></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>Оцінок немає.</p>
+{% endif %}
+{% endblock %}

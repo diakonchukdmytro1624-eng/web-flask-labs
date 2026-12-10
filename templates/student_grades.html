@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Оцінки: {{ student['name'] }}{% endblock %}
+{% block content %}
+<h1>{{ student['name'] }}</h1>
+{% if grades %}
+<table>
+  <thead><tr><th>№</th><th>Семестр</th><th>Дисципліна</th><th>Бал</th><th>Дії</th></tr></thead>
+  <tbody>
+  {% for grade in grades %}
+    <tr>
+      <td>{{ grade['id'] }}</td><td>{{ grade['semester'] }}</td>
+      <td>{{ grade['course_title'] }}</td>
+      <td>{{ grade['value'] if grade['value'] is not none else '—' }}</td>
+      <td>{% if g.user %}<a href="{{ url_for('grade_edit', grade_id=grade['id']) }}">редагувати</a> ·
+          <a href="{{ url_for('grade_delete', grade_id=grade['id']) }}">видалити</a>{% else %}—{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>У цього студента ще немає оцінок.</p>
+{% endif %}
+<p><a href="{{ url_for('grade_create') }}">Додати оцінку</a> · <a href="{{ url_for('students_list') }}">До списку студентів</a></p>
+{% endblock %}

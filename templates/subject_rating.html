@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Рейтинг: {{ subject['title'] }}{% endblock %}
+{% block content %}
+<h1>Рейтинг: {{ subject['title'] }}</h1>
+<p>Семестр {{ subject['semester'] }}. Сортування за балом (спадання); за однакового балу — за ПІБ та ідентифікатором.
+У наданій БД кожен студент має не більше однієї оцінки з дисципліни, тому рейтинг будується за всіма записами.</p>
+{% if grades %}
+<table>
+  <thead><tr><th>Місце</th><th>Студент</th><th>Бал</th></tr></thead>
+  <tbody>
+  {% for grade in grades %}
+    <tr><td>{{ loop.index }}</td>
+        <td><a href="{{ url_for('student_grades', student_id=grade['student_id']) }}">{{ grade['student_name'] }}</a></td>
+        <td>{{ grade['value'] if grade['value'] is not none else '—' }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>З цієї дисципліни оцінок немає.</p>
+{% endif %}
+{% endblock %}

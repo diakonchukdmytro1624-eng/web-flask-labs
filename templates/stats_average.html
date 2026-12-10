@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Середній бал{% endblock %}
+{% block content %}
+<h1>Середній бал за дисциплінами</h1>
+<table>
+  <thead><tr><th>Семестр</th><th>Дисципліна</th><th>Середній бал</th><th>Кількість оцінок</th></tr></thead>
+  <tbody>
+  {% for row in rows %}
+    <tr><td>{{ row['semester'] }}</td><td>{{ row['title'] }}</td>
+        <td>{% if row['average_score'] is none %}Оцінок немає{% else %}{{ row['average_score'] }}{% endif %}</td>
+        <td>{{ row['grade_count'] }}</td></tr>
+  {% else %}
+    <tr><td colspan="4">Дисциплін не знайдено.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

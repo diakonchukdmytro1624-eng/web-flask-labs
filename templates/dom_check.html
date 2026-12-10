@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Перевірка DOM{% endblock %}
+{% block content %}
+<h1>Клієнтське відображення тексту</h1>
+<form class="card">
+  <label for="source">Текст
+    <input id="source" type="text" value="&lt;b&gt;Марія&lt;/b&gt;">
+  </label>
+  <button id="show" type="button">Показати</button>
+</form>
+<p>Результат: <span id="result"></span></p>
+
+<h2>Передавання значення з сервера в JavaScript (tojson)</h2>
+<p>Значення <code>name</code> передано через <code>&lt;script type="application/json"&gt;</code> і прочитано зовнішнім скриптом:</p>
+<p>Прочитано: <span id="name-out"></span></p>
+<script id="name-data" type="application/json">{{ name|tojson }}</script>
+<script src="{{ url_for('static', filename='dom-check.js') }}"></script>
+<script src="{{ url_for('static', filename='read-name.js') }}"></script>
+{% endblock %}

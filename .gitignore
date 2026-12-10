@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+instance/
+.env
+shots/
+out*/
+reports/
+data/
+logs/
+.pytest_cache/

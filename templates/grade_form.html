@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Редагування оцінки' if grade_id else 'Нова оцінка' }}{% endblock %}
+{% block content %}
+<h1>{{ 'Редагування оцінки №' ~ grade_id if grade_id else 'Нова оцінка' }}</h1>
+{% if error %}<p role="alert" class="error">{{ error }}</p>{% endif %}
+<form class="card" method="post">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label for="student_id">Студент
+    <select id="student_id" name="student_id" required>
+      {% for student in students %}
+      <option value="{{ student['id'] }}" {% if values.get('student_id', '')|string == student['id']|string %}selected{% endif %}>{{ student['name'] }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label for="course_id">Дисципліна (семестр)
+    <select id="course_id" name="course_id" required>
+      {% for subject in subjects %}
+      <option value="{{ subject['id'] }}" {% if values.get('course_id', '')|string == subject['id']|string %}selected{% endif %}>{{ subject['title'] }} ({{ subject['semester'] }} сем.)</option>
+      {% endfor %}
+    </select>
+  </label>
+  <label for="value">Оцінка (0–100)
+    <input id="value" name="value" type="number" min="0" max="100" step="1" value="{{ values.get('value', '') }}" required>
+  </label>
+  <button type="submit">Зберегти</button>
+</form>
+<p class="note">Семестр у наданій БД є властивістю дисципліни (course.semester), тому обирається разом із дисципліною.</p>
+{% endblock %}
